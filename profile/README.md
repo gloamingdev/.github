@@ -1,25 +1,25 @@
-gloaming is a colorscheme ported from [Dekirisu's Rust Themes](https://github.com/dekirisu/vscode-rust-themes) for VS Code and extended from Rust to other languages. It has three variants, each in dark and light.
+# gloamingdev
 
-Each kind of Rust item gets its own color, and `unsafe` code, `async` code and macros stand out. gloaming maps the same roles onto tree-sitter captures and LSP semantic tokens, so TypeScript, Python, C, Lua, Go, Markdown and HTML get them too.
+Colorschemes for editors, terminals, coding agents, and browsers.
 
-| Variant | Accent | Description |
-|---|---|---|
-| Dawn | `#DDB177` | The default. Gold keywords, cyan structs and enums, blue functions, bold definitions. |
-| Rainbow | `#5AD8B2` | Separate colors for variables, fields and parameters. Teal keywords, purple types. |
-| Entropy | `#37C0F7` | Blue keywords, pink brackets and operators, red types, italic functions. No bold. |
+**[Explore and preview all themes](https://gloamingdev.github.io/)**
 
-## Ports
+## Themes
 
-| Where | Repository |
-|---|---|
-| Neovim | [nvim](https://github.com/gloamingdev/nvim) |
-| Firefox | [firefox](https://github.com/gloamingdev/firefox) |
-| Zen Browser | [zen](https://github.com/gloamingdev/zen) |
-| T3 Code | [t3code](https://github.com/gloamingdev/t3code) |
-| Ghostty | [extras](https://github.com/gloamingdev/extras) |
+| Theme | Description | Variants | Repository |
+|---|---|---|---|
+| **gloaming** | High-contrast semantic syntax highlighting ported from Dekirisu's Rust Themes and extended across languages. | Dawn, Rainbow, Entropy (dark + light) | [gloamingdev/gloaming](https://github.com/gloamingdev/gloaming) |
+| **karazuri** | Ink for the floating world. Kanagawa-inspired dark, darker, and mid-light palettes with companion Hangi fonts. | Umi, Yoru, Kami | [gloamingdev/karazuri](https://github.com/gloamingdev/karazuri) |
+| **miramare** | Warm, brownish dark theme based on franbach/miramare with refined terminal and diff colors. | Miramare | [gloamingdev/miramare](https://github.com/gloamingdev/miramare) |
 
-## How it's made
+## Neovim quickstart
 
-Every color comes from one file, [`palette.json`](https://github.com/gloamingdev/palette/blob/main/palette.json) in [gloamingdev/palette](https://github.com/gloamingdev/palette), and every port is generated from it. The dark variants are imported from the upstream VS Code themes. The light variants are computed from them, keeping each hue and matching each color's contrast.
+Every theme repository is a standalone Neovim plugin at its root:
 
-The colors come from [vscode-rust-themes](https://github.com/dekirisu/vscode-rust-themes) by Dekirisu, released under the MIT license.
+```lua
+{ "gloamingdev/gloaming", lazy = false, priority = 1000 }
+{ "gloamingdev/karazuri", lazy = false, priority = 1000 }
+{ "gloamingdev/miramare", lazy = false, priority = 1000 }
+```
+
+All other app ports live under `ports/` inside each theme repository.
